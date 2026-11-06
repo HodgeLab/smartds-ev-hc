@@ -1,0 +1,4 @@
+segment,share,vehicle,epa_rows,kwh_per_mile,recharge_kwh_cap,range_mi_mean,sales_source,epa_source
+small_suv,0.5413,Tesla Model Y,MY2021 Model Y Standard Range RWD; MY2022 Model Y AWD; MY2022 Model Y RWD; MY2023 Model Y AWD; MY2024 Model Y RWD,0.2702,70.7,261.2,https://www.energy.ca.gov/files/zev-and-infrastructure-stats-data,https://www.fueleconomy.gov/feg/download.shtml
+passenger,0.2884,Tesla Model 3,MY2020 Model 3 Standard Range; MY2020 Model 3 Standard Range Plus; MY2021 Model 3 Standard Range Plus RWD; MY2022 Model 3 RWD; MY2023 Model 3 RWD; MY2024 Model 3 RWD,0.2497,64.5,258.2,https://www.energy.ca.gov/files/zev-and-infrastructure-stats-data,https://www.fueleconomy.gov/feg/download.shtml
+large,0.1703,Tesla Model X,MY2020 Model X Standard Range; MY2022 Model X; MY2023 Model X; MY2024 Model X; MY2025 Model X,0.3346,108.3,323.6,https://www.energy.ca.gov/files/zev-and-infrastructure-stats-data,https://www.fueleconomy.gov/feg/download.shtml

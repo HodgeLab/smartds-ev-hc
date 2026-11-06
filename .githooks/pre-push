@@ -1,0 +1,24 @@
+#!/bin/sh
+# Refuse a push unless the commit being pushed is formatted and passes the tests.
+# Turn on once per clone: git config core.hooksPath .githooks
+# Tests with needs_data also run when the SMART-DS dataset is mounted.
+set -eu
+
+# The checks read the working tree, so it must match the commit being pushed.
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+    echo "pre-push: uncommitted changes; commit or stash them first." >&2
+    exit 1
+fi
+
+head=$(git rev-parse HEAD)
+while read -r _ local_sha _ _; do
+    # A deletion has an all-zero sha and pushes no code.
+    case "$local_sha" in *[!0]*) ;; *) continue ;; esac
+    if [ "$(git rev-parse "$local_sha^{commit}")" != "$head" ]; then
+        echo "pre-push: pushing a commit other than HEAD; check it out first." >&2
+        exit 1
+    fi
+done
+
+python -m black --check .
+python -m pytest -q -m "not slow"

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smartds-ev-hc"
+version = "1.0.0"
+authors = [{ name = "Rob Stallman", email = "rob.stallman@colorado.edu" }]
+description = "EV hosting capacity on SMART-DS: single-feeder vs multi-feeder."
+readme = "README.md"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python",
+]
+dependencies = [
+    "smartds-opendss @ git+ssh://git@github.com/HodgeLab/smartds-opendss@v1.0.0",
+    "networkx",
+    "numpy",
+    "opendssdirect.py",
+    "pandas",
+]
+requires-python = ">= 3.10"
+
+[project.optional-dependencies]
+dev = ["black", "pytest"]
+# The scripts that build data/ from raw downloads (CEC sales are .xlsx).
+preprocess = ["openpyxl"]
+
+[project.urls]
+Repository = "https://github.com/HodgeLab/smartds-ev-hc"
+Issues = "https://github.com/HodgeLab/smartds-ev-hc/issues"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "needs_data: requires the external SMART-DS dataset to be mounted (set SMART_DS_ROOT to relocate)",
+    "slow: solves many scenarios; deselect with -m 'not slow'",
+]
